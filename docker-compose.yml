@@ -1,0 +1,55 @@
+version: '3.9'
+
+services:
+
+  api-server:
+    build: ./api-server
+    ports:
+      - "9000:8000"
+
+    depends_on:
+      - node1
+      - node2
+      - node3
+      - node4
+      - metadata
+
+  metadata:
+    build: ./metadata-service
+    container_name: metadata
+    ports:
+      - "7000:8000"
+
+  recovery:
+    build: ./recovery-engine
+    container_name: recovery
+
+    depends_on:
+      - node1
+      - node2
+      - node3
+      - node4
+
+  node1:
+    build: ./storage-node
+    container_name: node1
+    ports:
+      - "8001:8000"
+
+  node2:
+    build: ./storage-node
+    container_name: node2
+    ports:
+      - "8002:8000"
+
+  node3:
+    build: ./storage-node
+    container_name: node3
+    ports:
+      - "8003:8000"
+
+  node4:
+    build: ./storage-node
+    container_name: node4
+    ports:
+      - "8004:8000"

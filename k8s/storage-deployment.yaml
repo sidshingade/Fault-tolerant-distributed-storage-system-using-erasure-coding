@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: StatefulSet
+
+metadata:
+  name: storage-node
+
+spec:
+  serviceName: storage-node
+
+  replicas: 4
+
+  selector:
+    matchLabels:
+      app: storage-node
+
+  template:
+    metadata:
+      labels:
+        app: storage-node
+
+    spec:
+      containers:
+      - name: storage-node
+        image: distributed-node:latest
+
+        ports:
+        - containerPort: 8000

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: api-server
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: api-server
+
+  template:
+    metadata:
+      labels:
+        app: api-server
+
+    spec:
+      containers:
+      - name: api-server
+        image: distributed-api:latest
+
+        ports:
+        - containerPort: 8000
