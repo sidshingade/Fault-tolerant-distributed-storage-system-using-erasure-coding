@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: recovery-engine
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: recovery-engine
+
+  template:
+    metadata:
+      labels:
+        app: recovery-engine
+
+    spec:
+      containers:
+      - name: recovery-engine
+        image: recovery-engine:latest
